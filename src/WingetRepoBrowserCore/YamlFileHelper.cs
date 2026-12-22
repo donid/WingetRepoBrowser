@@ -10,7 +10,7 @@ namespace WingetRepoBrowserCore
 	public class ReadYamlFileResult
 	{
 		public ManifestPackage_1_0_0 Manifest { get; set; }
-		public string FilePath { get; set; }
+		public string FilePath { get; set; } = "";
 		public string? ErrorMessage { get; set; }
 	}
 

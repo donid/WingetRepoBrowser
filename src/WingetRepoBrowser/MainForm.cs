@@ -27,7 +27,7 @@ namespace WingetRepoBrowser
 		private const string cGitRepoBaseUrl = "https://github.com/microsoft/winget-pkgs";
 		private AppSettings _appSettings = new AppSettings();
 		private GridRowPopupMenuBehavior _gridViewManifestsRowPopup;
-		private List<ManifestPackageVM> _manifestVMs;
+		private List<ManifestPackageVM> _manifestVMs=null!;
 		private YamlFileHelper _yamlFileHelper;
 
 		public MainForm()
@@ -292,7 +292,12 @@ namespace WingetRepoBrowser
 		{
 			try
 			{
-				Process.Start(FileOrUrl);
+				ProcessStartInfo processStartInfo = new()
+				{
+					FileName = FileOrUrl,
+					UseShellExecute = true
+				};
+				Process.Start(processStartInfo);
 			}
 			catch (Exception ex)
 			{
@@ -441,6 +446,9 @@ namespace WingetRepoBrowser
 
 			var savedText = memoEditMessages.Text;
 			memoEditMessages.Text = "Checking git info...";
+
+			// the following c# is similar to this:
+			// git log --since="2025-12-06" --name-only --pretty=format: | Where-Object { $_ -ne "" } | Split-Path -Parent | sort -Unique | measure
 
 			RepoCommitInfo repoInfo = await GitHelpers.GetRepoCommitInfoAsync(path);
 

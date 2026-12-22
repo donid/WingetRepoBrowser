@@ -855,7 +855,7 @@
 			// 
 			// barStaticItem1
 			// 
-			barStaticItem1.Caption = "v0.3.1";
+			barStaticItem1.Caption = "v0.3.4";
 			barStaticItem1.Id = 3;
 			barStaticItem1.Name = "barStaticItem1";
 			// 

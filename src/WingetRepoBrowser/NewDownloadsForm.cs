@@ -19,6 +19,8 @@ namespace WingetRepoBrowser
 	{
 		private GridRowPopupMenuBehavior _gridViewDownloadRowPopup;
 		private YamlFileHelper _yamlFileHelper;
+		private InstallerDownloader _installerDownloader=null!;
+		private int _errorCount;
 
 		public NewDownloadsForm(YamlFileHelper yamlFileHelper)
 		{
@@ -75,10 +77,10 @@ namespace WingetRepoBrowser
 		}
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        internal List<NewDownload> NewDownloads { get; set; }
+        internal List<NewDownload> NewDownloads { get; set; } = [];
 
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-		public string[] LocalesToDownload { get; set; }
+		[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+		public string[] LocalesToDownload { get; set; } = [];
 
 
 		protected override void OnLoad(EventArgs e)
@@ -89,9 +91,6 @@ namespace WingetRepoBrowser
 			gridControl1.DataSource = ds;
 			progressBarControl1.Properties.Maximum = 100;
 		}
-
-		private InstallerDownloader _installerDownloader;
-		private int _errorCount;
 
 		private void simpleButtonDownload_Click(object sender, EventArgs e)
 		{
